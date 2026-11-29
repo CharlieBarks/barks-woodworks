@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/source-sans-3';
+import '../styles/reset.css';
+import '../styles/acss-standin.css';
+import '../styles/acss-bridge.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { business, towns } from '../lib/site.js';
+
+const { title, description, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${business.url}/#business`,
+  name: business.name,
+  url: `${business.url}/`,
+  telephone: business.phone,
+  email: business.email,
+  image: `${business.url}/apple-touch-icon.png`,
+  founder: { '@type': 'Person', name: business.owner },
+  openingHours: business.hours,
+  priceRange: 'Hourly',
+  address: { '@type': 'PostalAddress', addressLocality: business.baseTown, addressRegion: business.region, addressCountry: 'US' },
+  areaServed: towns.map((t) => ({ '@type': 'City', name: `${t.name}, MT` })),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#1c1f22" />
+    <script type="application/ld+json" set:html={JSON.stringify([localBusiness, ...schema])} />
+  </head>
+  <body>
+    <a class="screen-reader-text" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

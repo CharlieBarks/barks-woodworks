@@ -1,0 +1,65 @@
+# Barks Woodworks
+
+Site-specific rules. The shared rules are in [AGENTS.md](AGENTS.md) (copied from the LLLC repos; the Notion, claim and Review-queue parts don't apply here).
+
+## What it is
+
+Website for **Dave Barks**, Charlie's brother: a master trim and finish carpenter in Bozeman, Montana. Mainly a site Dave can show people, and secondly a way to get found by local builders on Google.
+
+- Who he works for: builders and general contractors on **new homes**. Trim, doors and cabinet installs. He no longer frames (but has the background).
+- Pricing: **hourly**, by his choice. Never write "bids by the house" or quote a rate.
+- Don't claim "licensed and insured" (Charlie's call, Nov 29, 2026).
+- Service area: Bozeman, Belgrade, Livingston, Big Sky, Manhattan, Three Forks, Four Corners, Gallatin Gateway (Gallatin and Park counties). Matches his Google Business Profile.
+- Contact: 406-210-3947 (calls and texts), dave@barkswoodworks.com (forwards to his Gmail through Cloudflare Email Routing; his Gmail never appears on the site).
+
+- Live (once connected): https://barkswoodworks.com
+- Hosting: Dave's own Cloudflare account (not Charlie's LLLC account). Worker name `barks-woodworks`, static files only.
+
+## Voice
+
+Not the LLLC voice. This is Dave: plain-spoken, dependable, funny. He loves to kid people and is an excellent BBQ cook; a little humor is welcome (the Meet Dave section, the FAQ, the 404). Write to builders first, homeowners second. No em dashes.
+
+## Pages
+
+| Page | Status |
+|---|---|
+| Home `/` | Built (Nov 29, 2026), waiting on Charlie's check |
+| Services: `/trim-finish-carpentry/`, `/door-installation/`, `/cabinet-installation/` | Not built (linked from home and footer) |
+| `/for-builders/` | Not built (linked from footer) |
+| Town pages `/trim-carpenter-<town>-mt/` | Bozeman, Belgrade, Livingston planned. A town gets a page only with real local projects or text from Dave; thin copy-paste town pages hurt rankings. Towns without a page show as plain text (set by `slug` in `src/lib/site.js`). |
+
+Approved layout: the Claude design canvas "Barks Woodworks — New Site Design" (homepage and the Belgrade town template).
+
+## Data
+
+Business details, towns and services are in `src/lib/site.js` (hand-edited). Photos are in `src/assets/` and go through Astro's image pipeline (WebP, sized).
+
+## Brand
+
+From the wolf logo. Until ACSS is generated these live in `src/styles/acss-standin.css`; copy them into the ACSS dashboard on Barks.co for this site's `acss/settings.json`.
+
+| Role | ACSS role | Value |
+|---|---|---|
+| Teal (buttons, links) | primary | `oklch(0.52 0.085 190)` |
+| Mustard gold (call buttons, eyebrows on dark) | secondary | `oklch(0.79 0.14 75)` |
+| Charcoal (dark sections) | base / bg-dark | `oklch(0.2 0.01 230)` |
+| Warm off-white page | bg-ultra-light | `oklch(0.97 0.008 80)` |
+| Radius | radius | 10px |
+
+Fonts: **Barlow Condensed** 700/800 for headings (self-hosted WOFF2 in `public/fonts/`), **Source Sans 3** variable for body (`@fontsource-variable/source-sans-3`). Inter avoided per design.md.
+
+## ACSS status
+
+**Not generated yet.** `src/styles/acss-standin.css` defines only documented ACSS token names and button classes with this site's values, so components are already written against ACSS. To switch:
+
+1. On Charlie's Mac: set this site's brand values on Barks.co, run `scripts/acss-sync.sh --export`, then `scripts/acss-sync.sh` (see agent-docs/acss-workflow.md).
+2. In `Layout.astro`, replace the `acss-standin.css` import with the generated `src/styles/acss/*.css`.
+3. Delete `acss-standin.css`. Check the homepage at phone and desktop width; the bridge may need the section content-width rule (agent-docs/acss/widths.md).
+
+This site counts toward Charlie's ACSS license seats (he approved it).
+
+## Open items
+
+- Contact form: the homepage uses call / text / email buttons for now. A form with a plans upload (Tally) can come later.
+- Window trim photos have Dave's old red captions burned into the image. Replace with clean photos when he sends new ones.
+- Waiting on Dave: recent job photos labeled by town, a builder testimonial, whether he takes homeowner jobs, whether he supplies materials.

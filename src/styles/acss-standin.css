@@ -1,0 +1,165 @@
+/* TEMPORARY ACSS STAND-IN. Delete this file once scripts/acss-sync.sh has generated
+   src/styles/acss/*.css for this site, and swap the import in Layout.astro.
+
+   It defines only ACSS token names and classes that agent-docs/acss/ documents, with
+   Barks Woodworks values, so every component is already written against real ACSS
+   tokens. When the generated stylesheet arrives, nothing in the components changes.
+   Brand values to copy into the ACSS dashboard are listed in SITE.md. */
+
+:root {
+  /* Palette (from the wolf logo) */
+  --primary: oklch(0.52 0.085 190);          /* teal, buttons and links */
+  --primary-hover: oklch(0.45 0.08 190);
+  --primary-dark: oklch(0.42 0.075 190);
+  --primary-light: oklch(0.78 0.07 190);
+  --primary-ultra-light: oklch(0.95 0.02 190);
+  --secondary: oklch(0.79 0.14 75);          /* mustard gold, call buttons */
+  --secondary-hover: oklch(0.73 0.14 72);
+  --secondary-dark: oklch(0.6 0.12 70);
+  --base: oklch(0.24 0.01 230);              /* charcoal */
+  --base-dark: oklch(0.2 0.01 230);
+  --base-ultra-dark: oklch(0.15 0.008 230);
+  --base-light: oklch(0.32 0.012 230);
+  --neutral: oklch(0.55 0.01 80);
+  --neutral-light: oklch(0.88 0.012 80);
+  --neutral-ultra-light: oklch(0.95 0.01 80);
+  --white: oklch(0.99 0.004 80);
+  --black: oklch(0.14 0.008 230);
+
+  /* Contextual colors */
+  --body-bg-color: oklch(0.97 0.008 80);
+  --bg-ultra-light: oklch(0.97 0.008 80);
+  --bg-light: oklch(0.92 0.015 75);
+  --bg-dark: var(--base-dark);
+  --bg-ultra-dark: var(--base-ultra-dark);
+  --text-dark: oklch(0.2 0.01 230);
+  --text-dark-muted: oklch(0.42 0.012 70);
+  --text-light: oklch(0.97 0.006 80);
+  --text-light-muted: oklch(0.85 0.012 75);
+
+  /* Type */
+  --heading-font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --heading-font-weight: 800;
+  --heading-line-height: 1.02;
+  --text-font-family: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --text-line-height: 1.65;
+  --h1: clamp(2.75rem, 1.9rem + 3.6vw, 4.5rem);
+  --h2: clamp(2.1rem, 1.6rem + 2.2vw, 3.25rem);
+  --h3: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --h4: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-l: clamp(1.1rem, 1.05rem + 0.25vw, 1.25rem);
+  --text-m: 1.0625rem;
+  --text-s: 0.9375rem;
+  --text-xs: 0.8125rem;
+
+  /* Space */
+  --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
+  --space-s: clamp(0.75rem, 0.7rem + 0.25vw, 1rem);
+  --space-m: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+  --space-l: clamp(1.5rem, 1.3rem + 0.9vw, 2.25rem);
+  --space-xl: clamp(2rem, 1.6rem + 1.8vw, 3.5rem);
+  --space-xxl: clamp(3rem, 2.3rem + 3vw, 5.5rem);
+  --section-space-m: clamp(4rem, 3rem + 4vw, 6.5rem);
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --content-width: 75rem;
+  --content-gap: var(--space-m);
+  --container-gap: var(--space-xl);
+  --grid-gap: var(--space-m);
+
+  /* Grids and widths */
+  --grid-2: repeat(2, minmax(0, 1fr));
+  --grid-3: repeat(3, minmax(0, 1fr));
+  --grid-1-2: minmax(0, 1fr) minmax(0, 2fr);
+  --grid-2-3: minmax(0, 2fr) minmax(0, 3fr);
+  --grid-3-2: minmax(0, 3fr) minmax(0, 2fr);
+  --width-50: 37.5rem;
+  --width-60: 45rem;
+  --width-70: 52.5rem;
+
+  /* Borders */
+  --radius: 0.625rem;
+  --border-size: 1px;
+  --border-style: solid;
+  --border-color-light: oklch(0.86 0.015 75);
+  --border-color-dark: oklch(0.34 0.012 230);
+  --border: var(--border-size) var(--border-style) var(--border-color-light);
+
+  /* Links and buttons */
+  --link-color: var(--primary-dark);
+  --link-color-hover: var(--primary-hover);
+  --btn-padding-block: 0.9em;
+  --btn-padding-inline: 1.5em;
+  --btn-font-weight: 700;
+  --btn-radius: 0.375rem;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2');
+}
+
+/* Global type, links, sections and buttons (ACSS handles these globally) */
+body {
+  background: var(--body-bg-color);
+  color: var(--text-dark);
+  font-family: var(--text-font-family);
+  font-size: var(--text-m);
+  line-height: var(--text-line-height);
+}
+h1, h2, h3, h4 {
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-font-weight);
+  line-height: var(--heading-line-height);
+  text-wrap: balance;
+}
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); font-weight: 700; }
+h4 { font-size: var(--h4); font-weight: 700; }
+p { text-wrap: pretty; }
+a { color: var(--link-color); text-underline-offset: 0.2em; }
+a:hover { color: var(--link-color-hover); }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+
+section {
+  padding-block: var(--section-space-m);
+  padding-inline: var(--gutter);
+}
+section > * {
+  inline-size: 100%;
+  max-inline-size: var(--content-width);
+  margin-inline: auto;
+}
+
+[class*='btn--'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: var(--btn-padding-block) var(--btn-padding-inline);
+  border: 2px solid transparent;
+  border-radius: var(--btn-radius);
+  font-weight: var(--btn-font-weight);
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  min-block-size: 2.75rem;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn--primary { background: var(--primary); color: var(--white); }
+.btn--primary:hover { background: var(--primary-hover); color: var(--white); }
+.btn--secondary { background: var(--secondary); color: var(--black); }
+.btn--secondary:hover { background: var(--secondary-hover); color: var(--black); }
+.btn--outline { background: transparent; border-color: currentColor; }
+.btn--neutral-light.btn--outline { color: var(--text-light); }
+.btn--neutral-light.btn--outline:hover { background: var(--text-light); color: var(--black); }
+.btn--s { padding: 0.6em 1.1em; font-size: var(--text-s); }

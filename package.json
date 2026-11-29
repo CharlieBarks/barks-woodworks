@@ -1,0 +1,23 @@
+{
+  "name": "barks-woodworks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/source-sans-3": "^5.2.0",
+    "astro": "^7.4.2"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "sharp": "^0.35.5",
+    "wrangler": "^4.154.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

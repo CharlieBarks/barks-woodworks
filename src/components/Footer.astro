@@ -1,0 +1,55 @@
+---
+import { business, towns, services, townHref } from '../lib/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__col">
+      <p class="site-footer__name">Barks Woodworks</p>
+      <p>Trim &amp; finish carpentry for new homes in Bozeman and the Gallatin Valley.</p>
+      <p><a href={business.phoneHref}>{business.phone}</a><br /><a href={`mailto:${business.email}`}>{business.email}</a></p>
+    </div>
+    <nav class="site-footer__col" aria-label="Services">
+      <p class="site-footer__heading">Services</p>
+      <ul class="site-footer__list">
+        {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
+        <li><a href="/for-builders/">For builders</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__col" aria-label="Service area">
+      <p class="site-footer__heading">Service area</p>
+      <ul class="site-footer__list">
+        {towns.map((t) => <li>{townHref(t) ? <a href={townHref(t)}>{t.name}</a> : t.name}</li>)}
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer__legal">© {year} Barks Woodworks · {business.owner}, {business.baseTown}, Montana</p>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-ultra-dark);
+    color: var(--text-light-muted);
+    padding: var(--space-xl) var(--gutter) var(--space-l);
+    font-size: var(--text-s);
+    & a { color: var(--text-light-muted); }
+    & a:hover { color: var(--secondary); }
+  }
+  .site-footer__inner {
+    max-inline-size: var(--content-width);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-l);
+  }
+  .site-footer__col { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .site-footer__name, .site-footer__heading { color: var(--text-light); font-weight: 700; }
+  .site-footer__name { font-size: var(--text-l); }
+  .site-footer__list { display: flex; flex-direction: column; gap: 0.25rem; }
+  .site-footer__legal {
+    max-inline-size: var(--content-width);
+    margin: var(--space-l) auto 0;
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--border-color-dark);
+  }
+</style>

@@ -1,0 +1,341 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { business, towns, services, townHref } from '../lib/site.js';
+import kitchen from '../assets/kitchen-cherry.jpg';
+import trim1 from '../assets/window-trim-1.jpg';
+import trim2 from '../assets/window-trim-2.jpg';
+import trim3 from '../assets/window-trim-3.jpg';
+import daveBbq from '../assets/dave-bbq.jpg';
+
+const fullList = [
+  'Baseboard & shoe molding', 'Door & window casing', 'Window sills & aprons', 'Crown molding',
+  'Interior prehung doors', 'Barn doors', 'Door hardware installation', 'Kitchen cabinet installation',
+  'Bathroom vanities', 'Built-ins & bookcases', 'Closet & pantry shelving', 'Cedar closets',
+  'Wainscoting & paneling', 'Tongue & groove ceilings', 'Boxed & ceiling beams', 'Stairs & railings',
+  'Fireplace mantels', 'Chair rail & columns',
+];
+
+const builderPoints = [
+  { title: 'Works from your plans', text: 'Follows the finish schedule and spec, and asks before he guesses.' },
+  { title: 'Straight hourly', text: 'You pay for the hours on your job. No padded bids, no haggling over one more closet.' },
+  { title: 'Shows up. Every day.', text: "Dependable and hard-working. When Dave's on your schedule, the trim gets done on schedule." },
+  { title: "A framer's eye for trim", text: "40+ years, mostly high-end homes, framing included. He doesn't frame anymore, but he knows how to trim out a wall that isn't quite plumb." },
+];
+
+const steps = [
+  { img: trim1, alt: 'Framed window opening before trim', title: '1. Framed in.', text: 'Drywall returns, ready for jambs.' },
+  { img: trim2, alt: 'Window jamb extensions and sill installed', title: '2. Jambs and sill.', text: 'Painted inside trim set.' },
+  { img: trim3, alt: 'Finished craftsman-style window casing', title: '3. Cased and done.', text: 'Craftsman head and apron.' },
+];
+
+const faqs = [
+  { q: 'Do you bid jobs or work hourly?', a: 'Hourly. You pay for the time actually spent on your house: no padded bid, no surprise change orders. Call Dave for his current rate.' },
+  { q: 'What areas do you cover?', a: 'Bozeman, Belgrade, Livingston, Big Sky, Manhattan, Three Forks, Four Corners, Gallatin Gateway and the rest of Gallatin and Park counties. If it\'s farther out, call and ask.' },
+  { q: 'Do you work with general contractors?', a: 'Mostly, yes. Dave works mainly for builders and general contractors on new homes.' },
+  { q: 'When in the build should I schedule trim?', a: "Once drywall is hung, taped and textured and the house is dried in. Call before then so Dave can get you on his calendar." },
+  { q: "Why didn't Dave answer the phone?", a: `He's running a saw, or telling your framer a joke. Leave a message or text ${business.phone} and he'll call back.` },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout
+  title="Trim Carpenter in Bozeman, MT | Barks Woodworks"
+  description="Trim and finish carpentry, door installation and cabinet installs for builders on new homes in Bozeman, Belgrade, Livingston and the Gallatin Valley. 40+ years. Hourly."
+  schema={[faqSchema]}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Trim &amp; finish carpentry · Gallatin Valley, MT</p>
+        <h1 id="hero-title">The trim carpenter Bozeman builders call when the house is ready to finish.</h1>
+        <p class="hero__lede">Doors, casing, base, window trim and cabinet installs on new construction in Bozeman, Belgrade, Livingston and the surrounding towns. Master carpenter Dave Barks brings 40+ years of finish work to your build.</p>
+        <div class="hero__actions">
+          <a class="btn--primary" href="#contact">Send plans for a bid</a>
+          <a class="btn--neutral-light btn--outline" href={business.phoneHref}>Call {business.phone}</a>
+        </div>
+        <ul class="hero__facts">
+          <li><strong>40+ years</strong> master carpenter</li>
+          <li><strong>New builds</strong> for GCs</li>
+          <li><strong>Hourly</strong>, no padded bids</li>
+        </ul>
+      </div>
+      <Image class="hero__img" src={kitchen} alt="Cherry kitchen cabinets with crown molding installed by Barks Woodworks" widths={[640, 960, 1279]} sizes="(min-width: 60rem) 50vw, 100vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="services" class="services" aria-labelledby="services-title">
+    <div class="services__inner">
+      <div class="intro">
+        <h2 id="services-title">What Dave does on your build</h2>
+        <p>Three services, done well.</p>
+      </div>
+      <ul class="services__grid">
+        {services.map((s) => (
+          <li class="service-card">
+            <h3 class="service-card__title"><a class="service-card__link" href={`/${s.slug}/`}>{s.name}</a></h3>
+            <p>{s.short}</p>
+            <span class="service-card__more" aria-hidden="true">Learn more →</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="finish" aria-labelledby="finish-title">
+    <div class="finish__inner">
+      <div class="finish__copy">
+        <h2 id="finish-title">Finish carpentry in Bozeman, start to punch list</h2>
+        <p>After framing, drywall and mud, the finish carpenter is the one who makes a new home look like a finished home. Dave handles the whole interior finish package on new construction in Bozeman, Belgrade, Livingston and Big Sky: setting doors, running base and casing, trimming windows, installing cabinets and building out closets and pantries.</p>
+        <p>He's done custom trim in high-end homes since the 1980s, so paint-grade or stain-grade, craftsman or modern farmhouse, he's cut it before. Probably twice.</p>
+      </div>
+      <ul class="finish__list">
+        {fullList.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="builders" class="builders" aria-labelledby="builders-title">
+    <div class="builders__inner">
+      <div class="builders__copy">
+        <p class="eyebrow">For general contractors</p>
+        <h2 id="builders-title">Your schedule, your plans, finished right the first time.</h2>
+        <p>Dave works mainly for builders on new homes. He reads the plans and finish schedule, slots in after drywall, and hands the house off ready for paint.</p>
+      </div>
+      <ul class="builders__points">
+        {builderPoints.map((p) => (
+          <li class="builders__point"><strong>{p.title}</strong><span>{p.text}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="dave" aria-labelledby="dave-title">
+    <div class="dave__inner">
+      <figure class="dave__photo">
+        <Image src={daveBbq} alt="Dave Barks at his smoker with a pan of ribs" widths={[400, 744]} sizes="(min-width: 60rem) 40vw, 100vw" />
+        <figcaption>Dave, off the clock, doing the other thing he's great at.</figcaption>
+      </figure>
+      <div class="dave__copy">
+        <p class="eyebrow" data-tone="dark">Meet Dave</p>
+        <h2 id="dave-title">Tight miters. Loose sense of humor.</h2>
+        <p>Dave Barks has been a carpenter for over 40 years, most of it in high-end homes. By the 1980s he was running custom trim in million-dollar houses, and he's built cabinets for both homes and commercial spaces.</p>
+        <p>He can build a house start to finish, framing included. He's hung up the framing nailer for good, but that background is why he spots an out-of-plumb wall before the casing goes on, and knows how to make the trim look right anyway.</p>
+        <p>He shows up when he says he will and works until the job's done right. Builders keep calling him back for that. They also put up with the jokes: if you hand him an easy setup, he's going to kid you about it.</p>
+        <p>Off the job, Dave is an excellent BBQ cook. He takes his ribs as seriously as his miters, which makes him a pretty great guy to have on a job site. No promises, but builders who keep him on schedule have been known to get lucky.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="work__inner">
+      <div class="intro">
+        <h2 id="work-title">From framed opening to finished trim</h2>
+        <p>A window trim job on a new build, start to finish.</p>
+      </div>
+      <ol class="work__steps">
+        {steps.map((s) => (
+          <li>
+            <figure class="work__step">
+              <Image src={s.img} alt={s.alt} widths={[400, 699]} sizes="(min-width: 60rem) 33vw, 100vw" />
+              <figcaption><strong>{s.title}</strong> {s.text}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="area" class="area" aria-labelledby="area-title">
+    <div class="area__inner">
+      <div class="area__copy">
+        <h2 id="area-title">Working new builds across the Gallatin Valley</h2>
+        <p>Based in the Bozeman area, finishing homes in Gallatin and Park counties.</p>
+      </div>
+      <ul class="area__towns">
+        {towns.map((t) => (
+          <li>{townHref(t) ? <a class="area__town" href={townHref(t)}>{t.name}</a> : <span class="area__town">{t.name}</span>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="faq__inner">
+      <h2 id="faq-title">Questions builders ask Dave</h2>
+      {faqs.map((f, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary class="faq__q">{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="contact__inner">
+      <h2 id="contact-title">Have a build coming up? Send the plans.</h2>
+      <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, text, or email the plans and finish schedule and he'll get back to you.</p>
+      <a class="contact__phone" href={business.phoneHref}>{business.phone}</a>
+      <div class="contact__actions">
+        <a class="btn--primary" href={`mailto:${business.email}?subject=Trim%20bid%20request`}>Email Dave the plans</a>
+        <a class="btn--secondary" href={`sms:+14062103947`}>Text Dave</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .eyebrow {
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+  .eyebrow[data-tone='dark'] { color: var(--primary-dark); }
+
+  .intro { display: flex; flex-direction: column; gap: var(--space-xs); max-inline-size: var(--width-60); }
+  .intro p { color: var(--text-dark-muted); font-size: var(--text-l); }
+
+  /* Two-column sections share one pattern: stack on phones, split from 60rem up. */
+  .hero__inner, .finish__inner, .builders__inner, .dave__inner, .area__inner {
+    display: grid;
+    gap: var(--container-gap);
+    align-items: center;
+  }
+  .hero__copy, .finish__copy, .builders__copy, .dave__copy, .area__copy, .contact__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--content-gap);
+  }
+  @media (min-width: 60rem) {
+    .hero__inner, .finish__inner, .builders__inner, .area__inner { grid-template-columns: var(--grid-2); }
+    .dave__inner { grid-template-columns: var(--grid-2-3); }
+  }
+
+  .hero { background: var(--bg-dark); color: var(--text-light); }
+  .hero__lede { font-size: var(--text-l); color: var(--text-light-muted); }
+  .hero__actions, .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+    padding-block-start: var(--space-s);
+    border-block-start: 1px solid var(--border-color-dark);
+    color: var(--text-light-muted);
+    font-size: var(--text-s);
+    & strong { color: var(--text-light); }
+  }
+  .hero__img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+
+  .services__inner, .work__inner { display: flex; flex-direction: column; gap: var(--container-gap); }
+  .services__grid, .work__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: var(--grid-gap);
+  }
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    & p { color: var(--text-dark-muted); }
+    &:hover { border-color: var(--primary); }
+  }
+  .service-card__link {
+    color: var(--text-dark);
+    text-decoration: none;
+    &::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  }
+  .service-card__more { margin-block-start: auto; font-weight: 700; color: var(--primary-dark); }
+
+  .finish { padding-block-start: 0; }
+  .finish__inner { align-items: start; }
+  .finish__list {
+    display: grid;
+    grid-template-columns: var(--grid-2);
+    gap: 0 var(--space-l);
+    & li { padding-block: var(--space-xs); border-block-end: var(--border); }
+  }
+
+  .builders { background: var(--base-light); color: var(--text-light); }
+  .builders__inner { align-items: start; }
+  .builders__copy p:last-child { color: var(--text-light-muted); font-size: var(--text-l); }
+  .builders__points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--grid-gap);
+  }
+  .builders__point {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+    background: var(--base);
+    border-radius: var(--radius);
+    & strong { font-size: var(--text-l); }
+    & span { color: var(--text-light-muted); }
+  }
+
+  .dave__photo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    & img { border-radius: var(--radius); aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+    & figcaption { font-size: var(--text-s); color: var(--text-dark-muted); }
+  }
+
+  .work__step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    & img { border-radius: var(--radius); aspect-ratio: 3 / 4; object-fit: cover; }
+    & figcaption { color: var(--text-dark-muted); }
+    & strong { color: var(--text-dark); }
+  }
+
+  .area { background: var(--bg-light); }
+  .area__towns { display: grid; grid-template-columns: var(--grid-2); gap: var(--space-s); }
+  .area__town {
+    display: block;
+    padding: var(--space-s) var(--space-m);
+    background: var(--white);
+    border-radius: var(--radius);
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+  }
+  a.area__town:hover { color: var(--primary-dark); }
+
+  .faq__inner { display: flex; flex-direction: column; gap: var(--space-s); }
+  .faq__inner > * { max-inline-size: var(--width-70); }
+  .faq__inner h2 { margin-block-end: var(--space-s); }
+  .faq__item {
+    padding: var(--space-m);
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    & p { margin-block-start: var(--space-xs); color: var(--text-dark-muted); }
+  }
+  .faq__q { font-weight: 700; font-size: var(--text-l); cursor: pointer; }
+
+  .contact { background: var(--bg-dark); color: var(--text-light); }
+  .contact__inner > * { max-inline-size: var(--width-60); }
+  .contact__inner > p { color: var(--text-light-muted); font-size: var(--text-l); }
+  .contact__phone {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    font-size: var(--h2);
+    color: var(--secondary);
+    text-decoration: none;
+  }
+</style>
