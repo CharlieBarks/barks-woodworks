@@ -10,13 +10,15 @@ import trim3 from '../assets/window-trim-3.jpg';
 
 const steps = [
   { title: 'Call before drywall', text: 'Give Dave your rough drywall date and he\'ll pencil you in. Send the plans and finish schedule when you have them.' },
-  { title: 'He reads the plans', text: 'Trim profiles, door schedule, cabinet layout. If something on the plans doesn\'t add up, he asks before he cuts.' },
+  { title: 'He reads the plans', text: 'Trim profiles, door schedule, cabinet layout. You supply the materials; if something on the plans doesn\'t add up, he asks before he cuts.' },
   { title: 'Doors, trim, cabinets', text: 'Doors hung, base and casing run, windows trimmed, cabinets set. One carpenter for the whole finish package.' },
   { title: 'Ready for paint', text: 'Nail holes set, joints tight, house handed back ready for the painters. Billed for the hours actually worked.' },
 ];
 
 const faqs = [
   commonFaqs.hourly,
+  commonFaqs.materials,
+  commonFaqs.scope,
   commonFaqs.when,
   { q: 'Do you frame?', a: "Not anymore. Dave framed for years and can still build a house start to finish, but today he sticks to trim, doors and cabinets. The framing background is why he can make trim look right on a wall that isn't." },
   commonFaqs.phone,
@@ -30,7 +32,7 @@ const faqs = [
   <PageHero
     eyebrow="For general contractors"
     title="A finish carpenter who shows up, reads the plans and gets it right."
-    lede="Dave Barks works mainly for builders on new homes in the Gallatin Valley. Trim, doors and cabinet installs, billed hourly, finished on your schedule."
+    lede="Dave Barks works for builders on new homes and additions in the Gallatin Valley. Trim, doors and cabinet installs, billed hourly, finished on your schedule."
     crumbs={[{ label: 'For builders' }]}
   />
 

@@ -15,6 +15,7 @@ const page = townPages[slug];
 const path = `/trim-carpenter-${slug}-mt/`;
 const faqs = [
   { ...commonFaqs.hourly, q: `Do you bid ${page.name} jobs or work hourly?` },
+  commonFaqs.materials,
   commonFaqs.when,
   { q: `How far out are you booking for ${page.name} jobs?`, a: `It changes with the season. Call or text Dave at 406-210-3947 with your drywall date and he'll tell you where he can fit in.` },
   commonFaqs.phone,

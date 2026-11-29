@@ -10,7 +10,7 @@ export const servicePages = {
     included: ['Baseboard & shoe molding', 'Door casing', 'Window casing, sills & aprons', 'Window jamb extensions', 'Crown molding', 'Wainscoting & paneling', 'Chair rail', 'Tongue & groove ceilings and walls', 'Boxed & ceiling beams', 'Stair skirts, treads & railings', 'Fireplace mantels & surrounds', 'Decorative columns'],
     body: [
       "Finish carpentry is where a new house stops looking like a job site. After drywall and texture, the trim carpenter sets the lines everyone will look at for the next 30 years: straight casing, tight miters, clean returns and base that sits flat on a floor that isn't.",
-      "Dave works from your plans and finish schedule, paint-grade or stain-grade. He started out framing, so he knows what a wall that's a little out of plumb looks like and how to make the trim look right anyway, without a callback.",
+      "Dave works from your plans and finish schedule, paint-grade or stain-grade, with the trim package the builder supplies. He started out framing, so he knows what a wall that's a little out of plumb looks like and how to make the trim look right anyway, without a callback.",
     ],
     photo: 'trim',
     faqs: [
@@ -23,7 +23,7 @@ export const servicePages = {
     description: 'Interior prehung doors, barn doors and hardware installed plumb and square on new homes in Bozeman, Belgrade and Livingston. Barks Woodworks, 40+ years.',
     h1: 'Interior door installation in Bozeman',
     lede: 'Prehung doors set plumb and square, so they swing right, latch right and stay that way. Barn doors and hardware too.',
-    included: ['Interior prehung doors', 'Double and French doors', 'Pocket doors', 'Barn doors and track', 'Closet and bifold doors', 'Door hardware: knobs, levers, hinges', 'Door casing', 'Adjusting doors that rub or won\'t latch'],
+    included: ['Interior prehung doors', 'Double and French doors', 'Pocket doors', 'Barn doors and track', 'Closet and bifold doors', 'Door hardware: knobs, levers, hinges', 'Door casing'],
     body: [
       "A door that's hung right is one nobody notices. Dave shims and sets every jamb so the reveal is even, the door doesn't swing on its own, and the latch catches the first time.",
       'On a new build he usually sets the doors and runs the casing in the same pass, which keeps the trim lines consistent from room to room and saves the builder a trip.',
@@ -31,7 +31,6 @@ export const servicePages = {
     photo: 'kitchen',
     faqs: [
       { q: 'Do you install the hardware too?', a: 'Yes. Knobs, levers, hinges and barn door track can all be part of the job.' },
-      { q: 'Can you fix doors that already rub or won\'t latch?', a: 'Usually, yes. Call Dave and describe what the door is doing.' },
     ],
   },
   'cabinet-installation': {
@@ -42,11 +41,11 @@ export const servicePages = {
     included: ['Kitchen cabinets', 'Bathroom vanities', 'Built-ins & bookcases', 'Entertainment centers', 'Pantry shelving', 'Closet shelving & systems', 'Cedar closets', 'Fillers, scribe & crown on cabinets'],
     body: [
       "Countertop templaters notice a bad cabinet install before anyone else does. Dave sets boxes level and in plane, scribes fillers and end panels to the wall, and runs the crown and light rail so the kitchen looks built-in, not dropped in.",
-      'He installs builder-supplied cabinets on new construction and can build out pantries, closets and built-ins to match the rest of the trim package.',
+      'He installs builder-supplied cabinets on new builds and additions and can build out pantries, closets and built-ins to match the rest of the trim package.',
     ],
     photo: 'kitchen',
     faqs: [
-      { q: 'Do you build cabinets or just install them?', a: "Mostly installs on new builds today, but Dave has built custom cabinets for homes and commercial spaces. Ask him about built-ins." },
+      { q: 'Do you build cabinets or just install them?', a: 'Today he installs the cabinets the builder provides, on new builds and additions. He has built custom cabinets for homes and commercial spaces over the years, so he knows them inside and out.' },
       { q: 'Are the cabinets ready for countertops when you leave?', a: 'That\'s the goal: level, secured and ready for the templater.' },
     ],
   },

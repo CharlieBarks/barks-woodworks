@@ -18,7 +18,7 @@ const page = servicePages[service.slug];
 const photo = page.photo === 'trim'
   ? { src: trim3, alt: 'Finished craftsman window casing with head and apron on a new home', w: [400, 699] }
   : { src: kitchen, alt: 'Cherry kitchen cabinets with crown molding installed by Barks Woodworks', w: [640, 960, 1279] };
-const faqs = [...page.faqs, commonFaqs.when];
+const faqs = [...page.faqs, commonFaqs.materials, commonFaqs.when];
 const others = services.filter((s) => s.slug !== service.slug);
 const path = `/${service.slug}/`;
 

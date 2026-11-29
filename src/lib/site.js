@@ -49,6 +49,8 @@ export const townHref = (t) => (t.slug ? `/trim-carpenter-${t.slug}-mt/` : null)
 // Shared answers used on several pages.
 export const commonFaqs = {
   hourly: { q: 'Do you bid jobs or work hourly?', a: 'Hourly. You pay for the time actually spent on your house: no padded bid, no surprise change orders. Call Dave for his current rate.' },
+  materials: { q: 'Do you supply the materials?', a: 'No. Dave installs the trim, doors and cabinets the builder provides. You order the materials, he makes them look good.' },
+  scope: { q: 'Do you do remodels or repairs?', a: 'No. Dave works on new builds and additions only.' },
   when: { q: 'When in the build should I schedule trim?', a: 'Once drywall is hung, taped and textured and the house is dried in. Call before then so Dave can get you on his calendar.' },
   phone: { q: "Why didn't Dave answer the phone?", a: `He's running a saw, or telling your framer a joke. Leave a message or text ${'406-210-3947'} and he'll call back.` },
 };

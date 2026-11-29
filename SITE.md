@@ -6,7 +6,7 @@ Site-specific rules. The shared rules are in [AGENTS.md](AGENTS.md) (copied from
 
 Website for **Dave Barks**, Charlie's brother: a master trim and finish carpenter in Bozeman, Montana. Mainly a site Dave can show people, and secondly a way to get found by local builders on Google.
 
-- Who he works for: builders and general contractors on **new homes**. Trim, doors and cabinet installs. He no longer frames (but has the background).
+- Who he works for: builders and general contractors on **new builds and additions only** (no remodels or repairs). He installs the materials the builder supplies; he does **not** supply materials. Trim, doors and cabinet installs. He no longer frames (but has the background).
 - Pricing: **hourly**, by his choice. Never write "bids by the house" or quote a rate.
 - Don't claim "licensed and insured" (Charlie's call, Nov 29, 2026).
 - Service area: Bozeman, Belgrade, Livingston, Big Sky, Manhattan, Three Forks, Four Corners, Gallatin Gateway (Gallatin and Park counties). Matches his Google Business Profile.
@@ -67,4 +67,4 @@ This site counts toward Charlie's ACSS license seats (he approved it).
 
 - Contact form: the homepage uses call / text / email buttons for now. A form with a plans upload (Tally) can come later.
 - Window trim photos have Dave's old red captions burned into the image. Replace with clean photos when he sends new ones.
-- Waiting on Dave: recent job photos labeled by town, a builder testimonial, whether he takes homeowner jobs, whether he supplies materials.
+- Waiting on Dave: recent job photos labeled by town, a builder testimonial.
