@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { services, towns, townHref, commonFaqs, faqSchema, breadcrumbSchema, business } from '../lib/site.js';
+import { servicePages } from '../lib/pages.js';
+import kitchen from '../assets/kitchen-cherry.jpg';
+import trim3 from '../assets/window-trim-3.jpg';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const page = servicePages[service.slug];
+const photo = page.photo === 'trim'
+  ? { src: trim3, alt: 'Finished craftsman window casing with head and apron on a new home', w: [400, 699] }
+  : { src: kitchen, alt: 'Cherry kitchen cabinets with crown molding installed by Barks Woodworks', w: [640, 960, 1279] };
+const faqs = [...page.faqs, commonFaqs.when];
+const others = services.filter((s) => s.slug !== service.slug);
+const path = `/${service.slug}/`;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  serviceType: service.name,
+  description: page.description,
+  provider: { '@id': `${business.url}/#business` },
+  areaServed: towns.map((t) => ({ '@type': 'City', name: `${t.name}, MT` })),
+};
+---
+<Layout title={page.title} description={page.description} schema={[serviceSchema, faqSchema(faqs), breadcrumbSchema([{ name: service.name, path }])]}>
+  <PageHero eyebrow="Barks Woodworks · Gallatin Valley, MT" title={page.h1} lede={page.lede} crumbs={[{ label: service.name }]} />
+
+  <section class="svc" aria-labelledby="svc-title">
+    <div class="svc__inner">
+      <div class="svc__copy">
+        <h2 id="svc-title">What's included</h2>
+        {page.body.map((p) => <p>{p}</p>)}
+      </div>
+      <ul class="svc__list">
+        {page.included.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="svc-photo" aria-label="Recent work">
+    <figure class="svc-photo__fig">
+      <Image src={photo.src} alt={photo.alt} widths={photo.w} sizes="(min-width: 75rem) 75rem, 100vw" />
+    </figure>
+  </section>
+
+  <section class="svc-area" aria-labelledby="area-title">
+    <div class="svc-area__inner">
+      <h2 id="area-title">{service.name} across the Gallatin Valley</h2>
+      <p>Dave works new builds in {towns.map((t) => t.name).slice(0, -1).join(', ')} and {towns.at(-1).name}.</p>
+      <ul class="svc-area__towns">
+        {towns.map((t) => <li>{townHref(t) ? <a href={townHref(t)}>{service.name} in {t.name}</a> : <span>{t.name}</span>}</li>)}
+      </ul>
+      <p class="svc-area__more">Also from Dave: {others.map((o, i) => <>{i > 0 && ' and '}<a href={`/${o.slug}/`}>{o.name.toLowerCase()}</a></>)}. Working with a builder? See <a href="/for-builders/">how Dave works with GCs</a>.</p>
+    </div>
+  </section>
+
+  <FaqList heading={`${service.name}: common questions`} items={faqs} />
+  <ContactBand />
+</Layout>
+
+<style>
+  .svc__inner { display: grid; gap: var(--container-gap); align-items: start; }
+  .svc__copy { display: flex; flex-direction: column; gap: var(--content-gap); }
+  .svc__list {
+    display: grid;
+    grid-template-columns: var(--grid-2);
+    gap: 0 var(--space-l);
+    & li { padding-block: var(--space-xs); border-block-end: var(--border); }
+  }
+  @media (min-width: 60rem) { .svc__inner { grid-template-columns: var(--grid-2); } }
+
+  .svc-photo { padding-block-start: 0; }
+  .svc-photo__fig img { inline-size: 100%; max-block-size: 34rem; object-fit: cover; border-radius: var(--radius); }
+
+  .svc-area { background: var(--bg-light); }
+  .svc-area__inner { display: flex; flex-direction: column; gap: var(--content-gap); }
+  .svc-area__towns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--space-s);
+    & li { padding: var(--space-s) var(--space-m); background: var(--white); border-radius: var(--radius); font-weight: 700; }
+  }
+  .svc-area__more { color: var(--text-dark-muted); }
+</style>

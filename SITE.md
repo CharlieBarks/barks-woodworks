@@ -25,10 +25,12 @@ Not the LLLC voice. This is Dave: plain-spoken, dependable, funny. He loves to k
 
 | Page | Status |
 |---|---|
-| Home `/` | Built (Nov 29, 2026), waiting on Charlie's check |
-| Services: `/trim-finish-carpentry/`, `/door-installation/`, `/cabinet-installation/` | Not built (linked from home and footer) |
-| `/for-builders/` | Not built (linked from footer) |
-| Town pages `/trim-carpenter-<town>-mt/` | Bozeman, Belgrade, Livingston planned. A town gets a page only with real local projects or text from Dave; thin copy-paste town pages hurt rankings. Towns without a page show as plain text (set by `slug` in `src/lib/site.js`). |
+| Home `/` | Live (Nov 29, 2026) |
+| Services: `/trim-finish-carpentry/`, `/door-installation/`, `/cabinet-installation/` | Built (Nov 29, 2026). One template, `src/pages/[service].astro`; copy in `src/lib/pages.js` |
+| `/for-builders/` | Built (Nov 29, 2026) |
+| Town pages `/trim-carpenter-<town>-mt/` | Bozeman, Belgrade, Livingston built (Nov 29, 2026) from `src/pages/trim-carpenter-[town]-mt.astro`, copy in `src/lib/pages.js`. Only facts Dave has confirmed; add real local projects as he sends them. A new town gets a page only with its own projects or text from Dave; thin copy-paste town pages hurt rankings. Towns without a page show as plain text (`slug` in `src/lib/site.js`). |
+
+Every page has one h1, a unique title, FAQ and breadcrumb schema; the business schema (HomeAndConstructionBusiness, areaServed) is in `Layout.astro`. The homepage title targets the brand and "builders"; the Bozeman page owns "Trim Carpenter in Bozeman, MT" so they don't compete.
 
 Approved layout: the Claude design canvas "Barks Woodworks — New Site Design" (homepage and the Belgrade town template).
 

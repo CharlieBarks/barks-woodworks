@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { services, commonFaqs, faqSchema, breadcrumbSchema } from '../lib/site.js';
+import trim1 from '../assets/window-trim-1.jpg';
+import trim3 from '../assets/window-trim-3.jpg';
+
+const steps = [
+  { title: 'Call before drywall', text: 'Give Dave your rough drywall date and he\'ll pencil you in. Send the plans and finish schedule when you have them.' },
+  { title: 'He reads the plans', text: 'Trim profiles, door schedule, cabinet layout. If something on the plans doesn\'t add up, he asks before he cuts.' },
+  { title: 'Doors, trim, cabinets', text: 'Doors hung, base and casing run, windows trimmed, cabinets set. One carpenter for the whole finish package.' },
+  { title: 'Ready for paint', text: 'Nail holes set, joints tight, house handed back ready for the painters. Billed for the hours actually worked.' },
+];
+
+const faqs = [
+  commonFaqs.hourly,
+  commonFaqs.when,
+  { q: 'Do you frame?', a: "Not anymore. Dave framed for years and can still build a house start to finish, but today he sticks to trim, doors and cabinets. The framing background is why he can make trim look right on a wall that isn't." },
+  commonFaqs.phone,
+];
+---
+<Layout
+  title="Finish Carpenter for Builders & GCs in Bozeman, MT | Barks Woodworks"
+  description="A dependable trim and finish carpenter for general contractors building new homes in Bozeman, Belgrade, Livingston and Big Sky. Hourly, works from your plans."
+  schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'For builders', path: '/for-builders/' }])]}
+>
+  <PageHero
+    eyebrow="For general contractors"
+    title="A finish carpenter who shows up, reads the plans and gets it right."
+    lede="Dave Barks works mainly for builders on new homes in the Gallatin Valley. Trim, doors and cabinet installs, billed hourly, finished on your schedule."
+    crumbs={[{ label: 'For builders' }]}
+  />
+
+  <section class="gc" aria-labelledby="gc-title">
+    <div class="gc__inner">
+      <h2 id="gc-title">How a job with Dave goes</h2>
+      <ol class="gc__steps">
+        {steps.map((s, i) => (
+          <li class="gc__step">
+            <span class="gc__num" aria-hidden="true">{i + 1}</span>
+            <strong>{s.title}</strong>
+            <span>{s.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="gc-why" aria-labelledby="why-title">
+    <div class="gc-why__inner">
+      <div class="gc-why__copy">
+        <h2 id="why-title">Why builders keep calling him back</h2>
+        <p><strong>He's dependable.</strong> When Dave says he'll be there Monday, he's there Monday. Your schedule doesn't slip waiting on trim.</p>
+        <p><strong>He's done this a long time.</strong> 40+ years, most of it in high-end homes. He was running custom trim in million-dollar houses in the 1980s.</p>
+        <p><strong>Hourly, straight up.</strong> No padded bid to cover surprises. If the job goes faster, you pay less.</p>
+        <p><strong>He's good company.</strong> Fair warning: he kids everybody. And he's an excellent BBQ cook, which never hurts a job site.</p>
+        <p>What he does: {services.map((s, i) => <>{i > 0 && (i === services.length - 1 ? ' and ' : ', ')}<a href={`/${s.slug}/`}>{s.name.toLowerCase()}</a></>)}.</p>
+      </div>
+      <div class="gc-why__photos">
+        <Image src={trim1} alt="Window opening before trim on a new build" widths={[400, 699]} sizes="(min-width: 60rem) 25vw, 50vw" />
+        <Image src={trim3} alt="The same window after Dave's trim: craftsman head and apron" widths={[400, 699]} sizes="(min-width: 60rem) 25vw, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <FaqList heading="Questions GCs ask" items={faqs} />
+  <ContactBand heading="Got a house coming up on drywall? Call Dave." />
+</Layout>
+
+<style>
+  .gc__inner { display: flex; flex-direction: column; gap: var(--container-gap); }
+  .gc__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: var(--grid-gap);
+  }
+  .gc__step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-l);
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    & strong { font-size: var(--text-l); }
+    & span:last-child { color: var(--text-dark-muted); }
+  }
+  .gc__num {
+    font-family: var(--heading-font-family);
+    font-weight: var(--heading-font-weight);
+    font-size: var(--h2);
+    line-height: 1;
+    color: var(--primary);
+  }
+
+  .gc-why { background: var(--bg-light); }
+  .gc-why__inner { display: grid; gap: var(--container-gap); align-items: center; }
+  .gc-why__copy { display: flex; flex-direction: column; gap: var(--content-gap); }
+  .gc-why__photos {
+    display: grid;
+    grid-template-columns: var(--grid-2);
+    gap: var(--space-s);
+    & img { inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+  }
+  @media (min-width: 60rem) { .gc-why__inner { grid-template-columns: var(--grid-3-2); } }
+</style>
