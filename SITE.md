@@ -12,8 +12,10 @@ Website for **Dave Barks**, Charlie's brother: a master trim and finish carpente
 - Service area: Bozeman, Belgrade, Livingston, Big Sky, Manhattan, Three Forks, Four Corners, Gallatin Gateway (Gallatin and Park counties). Matches his Google Business Profile.
 - Contact: 406-210-3947 (calls and texts), dave@barkswoodworks.com (forwards to his Gmail through Cloudflare Email Routing; his Gmail never appears on the site).
 
-- Live (once connected): https://barkswoodworks.com
-- Hosting: Dave's own Cloudflare account (not Charlie's LLLC account). Worker name `barks-woodworks`, static files only.
+- Live: https://barkswoodworks.com and www (went live Nov 29, 2026)
+- Hosting: Dave's own Cloudflare account (not Charlie's LLLC account). Worker `barks-woodworks`, static files only, connected to this repo with Workers Builds (build `npm run build`, deploy `npx wrangler deploy`). Every push to `main` goes live in about 1 to 2 minutes; other branches get a preview build.
+- DNS (Dave's Cloudflare): the domain and www are Worker custom domains. The MX/SPF/DKIM records belong to Email Routing; don't delete them. The old Namecheap parking and email-forwarding records were removed Nov 29, 2026.
+- If a build fails, the live site stays on the last good version; Cloudflare shows "Latest build failed" on the Worker. Nothing else depends on this site.
 
 ## Voice
 
