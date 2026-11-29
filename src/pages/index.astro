@@ -32,7 +32,8 @@ const steps = [
 const faqs = [
   { q: 'Do you bid jobs or work hourly?', a: 'Hourly. You pay for the time actually spent on your house: no padded bid, no surprise change orders. Call Dave for his current rate.' },
   { q: 'What areas do you cover?', a: 'Bozeman, Belgrade, Livingston, Big Sky, Manhattan, Three Forks, Four Corners, Gallatin Gateway and the rest of Gallatin and Park counties. If it\'s farther out, call and ask.' },
-  { q: 'Do you work with general contractors?', a: 'Mostly, yes. Dave works mainly for builders and general contractors on new homes.' },
+  { q: 'Do you work with general contractors?', a: 'Yes. Dave works for builders and general contractors on new builds and additions only, no remodels or repairs.' },
+  { q: 'Do you supply the materials?', a: 'No. Dave installs the trim, doors and cabinets the builder provides. You order the materials, he makes them look good.' },
   { q: 'When in the build should I schedule trim?', a: "Once drywall is hung, taped and textured and the house is dried in. Call before then so Dave can get you on his calendar." },
   { q: "Why didn't Dave answer the phone?", a: `He's running a saw, or telling your framer a joke. Leave a message or text ${business.phone} and he'll call back.` },
 ];
@@ -44,7 +45,7 @@ const faqSchema = {
 };
 ---
 <Layout
-  title="Trim Carpenter in Bozeman, MT | Barks Woodworks"
+  title="Barks Woodworks | Trim & Finish Carpenter for Builders, Bozeman & Gallatin Valley"
   description="Trim and finish carpentry, door installation and cabinet installs for builders on new homes in Bozeman, Belgrade, Livingston and the Gallatin Valley. 40+ years. Hourly."
   schema={[faqSchema]}
 >
@@ -53,7 +54,7 @@ const faqSchema = {
       <div class="hero__copy">
         <p class="eyebrow">Trim &amp; finish carpentry · Gallatin Valley, MT</p>
         <h1 id="hero-title">The trim carpenter Bozeman builders call when the house is ready to finish.</h1>
-        <p class="hero__lede">Doors, casing, base, window trim and cabinet installs on new construction in Bozeman, Belgrade, Livingston and the surrounding towns. Master carpenter Dave Barks brings 40+ years of finish work to your build.</p>
+        <p class="hero__lede">Doors, casing, base, window trim and cabinet installs on new builds and additions in Bozeman, Belgrade, Livingston and the surrounding towns. Master carpenter Dave Barks brings 40+ years of finish work to your build.</p>
         <div class="hero__actions">
           <a class="btn--primary" href="#contact">Send plans for a bid</a>
           <a class="btn--neutral-light btn--outline" href={business.phoneHref}>Call {business.phone}</a>

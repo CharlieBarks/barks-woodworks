@@ -6,14 +6,15 @@ Site-specific rules. The shared rules are in [AGENTS.md](AGENTS.md) (copied from
 
 Website for **Dave Barks**, Charlie's brother: a master trim and finish carpenter in Bozeman, Montana. Mainly a site Dave can show people, and secondly a way to get found by local builders on Google.
 
-- Who he works for: builders and general contractors on **new homes**. Trim, doors and cabinet installs. He no longer frames (but has the background).
+- Who he works for: builders and general contractors on **new builds and additions only** (no remodels or repairs). He installs the materials the builder supplies; he does **not** supply materials. Trim, doors and cabinet installs. He no longer frames (but has the background).
 - Pricing: **hourly**, by his choice. Never write "bids by the house" or quote a rate.
 - Don't claim "licensed and insured" (Charlie's call, Nov 29, 2026).
 - Service area: Bozeman, Belgrade, Livingston, Big Sky, Manhattan, Three Forks, Four Corners, Gallatin Gateway (Gallatin and Park counties). Matches his Google Business Profile.
 - Contact: 406-210-3947 (calls and texts), dave@barkswoodworks.com (forwards to his Gmail through Cloudflare Email Routing; his Gmail never appears on the site).
 
 - Live: https://barkswoodworks.com and www (went live Nov 29, 2026)
-- Hosting: Dave's own Cloudflare account (not Charlie's LLLC account). Worker `barks-woodworks`, static files only, connected to this repo with Workers Builds (build `npm run build`, deploy `npx wrangler deploy`). Every push to `main` goes live in about 1 to 2 minutes; other branches get a preview build.
+- Hosting: Dave's own Cloudflare account (not Charlie's LLLC account). Worker `barks-woodworks`, static files only, connected to this repo with Workers Builds (build `npm run build`, deploy `npx wrangler deploy`). Every push to `main` goes live in about 1 to 2 minutes. Every other branch gets a preview at `https://<branch>-barks-woodworks.cf23-690.workers.dev` (Preview URLs turned on Nov 29, 2026); check it, then open a pull request for Charlie.
+- The Cloudflare GitHub app only sees repos picked in GitHub → Settings → Applications → Cloudflare Workers and Pages. barks-woodworks was added Nov 29, 2026; without it, pushes don't build and Cloudflare says the project is "disconnected from your Git account".
 - DNS (Dave's Cloudflare): the domain and www are Worker custom domains. The MX/SPF/DKIM records belong to Email Routing; don't delete them. The old Namecheap parking and email-forwarding records were removed Nov 29, 2026.
 - If a build fails, the live site stays on the last good version; Cloudflare shows "Latest build failed" on the Worker. Nothing else depends on this site.
 
@@ -25,10 +26,12 @@ Not the LLLC voice. This is Dave: plain-spoken, dependable, funny. He loves to k
 
 | Page | Status |
 |---|---|
-| Home `/` | Built (Nov 29, 2026), waiting on Charlie's check |
-| Services: `/trim-finish-carpentry/`, `/door-installation/`, `/cabinet-installation/` | Not built (linked from home and footer) |
-| `/for-builders/` | Not built (linked from footer) |
-| Town pages `/trim-carpenter-<town>-mt/` | Bozeman, Belgrade, Livingston planned. A town gets a page only with real local projects or text from Dave; thin copy-paste town pages hurt rankings. Towns without a page show as plain text (set by `slug` in `src/lib/site.js`). |
+| Home `/` | Live (Nov 29, 2026) |
+| Services: `/trim-finish-carpentry/`, `/door-installation/`, `/cabinet-installation/` | Built (Nov 29, 2026). One template, `src/pages/[service].astro`; copy in `src/lib/pages.js` |
+| `/for-builders/` | Built (Nov 29, 2026) |
+| Town pages `/trim-carpenter-<town>-mt/` | Bozeman, Belgrade, Livingston built (Nov 29, 2026) from `src/pages/trim-carpenter-[town]-mt.astro`, copy in `src/lib/pages.js`. Only facts Dave has confirmed; add real local projects as he sends them. A new town gets a page only with its own projects or text from Dave; thin copy-paste town pages hurt rankings. Towns without a page show as plain text (`slug` in `src/lib/site.js`). |
+
+Every page has one h1, a unique title, FAQ and breadcrumb schema; the business schema (HomeAndConstructionBusiness, areaServed) is in `Layout.astro`. The homepage title targets the brand and "builders"; the Bozeman page owns "Trim Carpenter in Bozeman, MT" so they don't compete.
 
 Approved layout: the Claude design canvas "Barks Woodworks — New Site Design" (homepage and the Belgrade town template).
 
@@ -64,4 +67,4 @@ This site counts toward Charlie's ACSS license seats (he approved it).
 
 - Contact form: the homepage uses call / text / email buttons for now. A form with a plans upload (Tally) can come later.
 - Window trim photos have Dave's old red captions burned into the image. Replace with clean photos when he sends new ones.
-- Waiting on Dave: recent job photos labeled by town, a builder testimonial, whether he takes homeowner jobs, whether he supplies materials.
+- Waiting on Dave: recent job photos labeled by town, a builder testimonial.

@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { services, towns, townHref, commonFaqs, faqSchema, breadcrumbSchema } from '../lib/site.js';
+import { townPages } from '../lib/pages.js';
+
+export function getStaticPaths() {
+  return Object.keys(townPages).map((slug) => ({ params: { town: slug }, props: { slug } }));
+}
+
+const { slug } = Astro.props;
+const page = townPages[slug];
+const path = `/trim-carpenter-${slug}-mt/`;
+const faqs = [
+  { ...commonFaqs.hourly, q: `Do you bid ${page.name} jobs or work hourly?` },
+  commonFaqs.materials,
+  commonFaqs.when,
+  { q: `How far out are you booking for ${page.name} jobs?`, a: `It changes with the season. Call or text Dave at 406-210-3947 with your drywall date and he'll tell you where he can fit in.` },
+  commonFaqs.phone,
+];
+const nearby = page.nearby.map((s) => towns.find((t) => t.slug === s));
+const others = towns.filter((t) => !t.slug);
+---
+<Layout title={page.title} description={page.description} schema={[faqSchema(faqs), breadcrumbSchema([{ name: `Trim carpenter in ${page.name}`, path }])]}>
+  <PageHero
+    eyebrow={`Serving ${page.name}, Montana`}
+    title={`Trim Carpenter in ${page.name}, MT`}
+    lede={page.lede}
+    crumbs={[{ label: 'Service area', href: '/#area' }, { label: page.name }]}
+  />
+
+  <section class="town" aria-labelledby="town-title">
+    <div class="town__inner">
+      <div class="town__copy">
+        <h2 id="town-title">Finish work for {page.name}'s new construction</h2>
+        {page.body.map((p) => <p>{p}</p>)}
+        <p>Dave Barks is a master carpenter with 40+ years of finish work, most of it in high-end homes. He started out framing, so he knows how to make trim look right on a wall that isn't quite plumb.</p>
+      </div>
+      <ul class="town__services">
+        {services.map((s) => (
+          <li class="town__service">
+            <a class="town__service-link" href={`/${s.slug}/`}>{s.name} in {page.name}</a>
+            <span>{s.short}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FaqList heading={`${page.name} builders ask`} items={faqs} />
+
+  <section class="town-near" aria-labelledby="near-title">
+    <div class="town-near__inner">
+      <h2 id="near-title">Also working nearby</h2>
+      <ul class="town-near__list">
+        {nearby.map((t) => <li><a href={townHref(t)}>Trim carpenter in {t.name}</a></li>)}
+        {others.map((t) => <li><span>{t.name}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <ContactBand heading={`Building in ${page.name}? Get Dave on the schedule.`} />
+</Layout>
+
+<style>
+  .town__inner { display: grid; gap: var(--container-gap); align-items: start; }
+  .town__copy { display: flex; flex-direction: column; gap: var(--content-gap); }
+  .town__services { display: flex; flex-direction: column; gap: var(--space-s); }
+  .town__service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    & span { color: var(--text-dark-muted); }
+    &:hover { border-color: var(--primary); }
+  }
+  .town__service-link {
+    font-weight: 700;
+    font-size: var(--text-l);
+    color: var(--text-dark);
+    text-decoration: none;
+    &::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  }
+  @media (min-width: 60rem) { .town__inner { grid-template-columns: var(--grid-2); } }
+
+  .town-near { background: var(--bg-light); }
+  .town-near__inner { display: flex; flex-direction: column; gap: var(--content-gap); }
+  .town-near__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: var(--space-s);
+    & li { padding: var(--space-s) var(--space-m); background: var(--white); border-radius: var(--radius); font-weight: 700; }
+  }
+</style>

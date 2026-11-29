@@ -1,0 +1,29 @@
+---
+// Question-and-answer list. Pages pass the same items to faqSchema() for Google.
+const { heading, items = [] } = Astro.props;
+---
+<section class="faq-list" aria-labelledby="faq-title">
+  <div class="faq-list__inner">
+    <h2 id="faq-title">{heading}</h2>
+    {items.map((f, i) => (
+      <details class="faq-list__item" open={i === 0}>
+        <summary class="faq-list__q">{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq-list__inner { display: flex; flex-direction: column; gap: var(--space-s); }
+  .faq-list__inner > * { max-inline-size: var(--width-70); }
+  .faq-list__inner h2 { margin-block-end: var(--space-s); }
+  .faq-list__item {
+    padding: var(--space-m);
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    & p { margin-block-start: var(--space-xs); color: var(--text-dark-muted); }
+  }
+  .faq-list__q { font-weight: 700; font-size: var(--text-l); cursor: pointer; }
+</style>
