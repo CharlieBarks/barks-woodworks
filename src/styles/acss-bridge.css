@@ -18,3 +18,11 @@
       children, if the first build shows ACSS doesn't apply it). Note each one in the docs.
 
    Keep this file short. If it grows, something belongs in ACSS settings instead. */
+
+/* Focus outline. ACSS's gold outline is easy to see on dark sections but only about
+   1.8:1 on the cream page and white cards; a focus outline needs 3:1. Charcoal on light
+   backgrounds, gold kept on the dark ones. (Proven gap, Dec 2, 2026 site check.) */
+:focus-visible { outline: 3px solid var(--base-dark); outline-offset: 3px; }
+:is(.site-header, .site-footer, .page-hero, .contact-band, .hero, .builders, .contact) :focus-visible {
+  outline-color: var(--secondary);
+}

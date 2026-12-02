@@ -5,10 +5,18 @@ import '../styles/acss-standin.css';
 import '../styles/acss-bridge.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
 import { business, towns } from '../lib/site.js';
+import shareSource from '../assets/kitchen-cherry.jpg';
 
-const { title, description, schema = [] } = Astro.props;
+const { title, description, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+// Share image for texts, Facebook, LinkedIn etc. One finished-work photo for every page
+// until Dave sends more. 1200x630 is the size the big link previews expect.
+const share = await getImage({ src: shareSource, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
+const shareUrl = new URL(share.src, Astro.site).href;
+const shareAlt = 'Cherry kitchen cabinets with crown molding installed by Barks Woodworks';
 
 const localBusiness = {
   '@context': 'https://schema.org',
@@ -18,7 +26,8 @@ const localBusiness = {
   url: `${business.url}/`,
   telephone: business.phone,
   email: business.email,
-  image: `${business.url}/apple-touch-icon.png`,
+  image: shareUrl,
+  logo: `${business.url}/apple-touch-icon.png`,
   founder: { '@type': 'Person', name: business.owner },
   openingHours: business.hours,
   priceRange: 'Hourly',
@@ -33,14 +42,23 @@ const localBusiness = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:image" content={shareUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareUrl} />
     <meta name="theme-color" content="#1c1f22" />
     <script type="application/ld+json" set:html={JSON.stringify([localBusiness, ...schema])} />
   </head>

@@ -32,7 +32,7 @@ Not the LLLC voice. This is Dave: plain-spoken, dependable, funny. He loves to k
 | `/contact/` | Built (Dec 2, 2026). Embeds the Tally quote form; header Contact link and every "Request a quote" button point here |
 | Town pages `/trim-carpenter-<town>-mt/` | Bozeman, Belgrade, Livingston built (Nov 29, 2026) from `src/pages/trim-carpenter-[town]-mt.astro`, copy in `src/lib/pages.js`. Only facts Dave has confirmed; add real local projects as he sends them. A new town gets a page only with its own projects or text from Dave; thin copy-paste town pages hurt rankings. Towns without a page show as plain text (`slug` in `src/lib/site.js`). |
 
-Every page has one h1, a unique title, FAQ and breadcrumb schema; the business schema (HomeAndConstructionBusiness, areaServed) is in `Layout.astro`. The homepage title targets the brand and "builders"; the Bozeman page owns "Trim Carpenter in Bozeman, MT" so they don't compete.
+Every page has one h1, a unique title, FAQ and breadcrumb schema; the business schema (HomeAndConstructionBusiness, areaServed) is in `Layout.astro`. Every page shares one 1200x630 share image (the cherry kitchen, cropped in `Layout.astro`) with Open Graph and Twitter tags; swap `shareSource` there when a better finished-work photo arrives. The 404 page is `noindex` with no canonical. On the homepage, towns with a page are cards and the rest are one plain sentence, so nothing looks tappable that isn't. The homepage title targets the brand and "builders"; the Bozeman page owns "Trim Carpenter in Bozeman, MT" so they don't compete.
 
 Approved layout: the Claude design canvas "Barks Woodworks — New Site Design" (homepage and the Belgrade town template).
 
@@ -81,3 +81,7 @@ Before-done answers (AGENTS.md):
 
 - Window trim photos have Dave's old red captions burned into the image. Replace with clean photos when he sends new ones.
 - Waiting on Dave: recent job photos labeled by town, a builder testimonial.
+- Door page's only photo is the kitchen. Use a door photo when Dave sends one.
+- Wolf logo source is only 89px wide, a little soft on sharp phones. Replace `src/assets/logo-wolf.jpg` with a ~150px or larger export when one turns up.
+- In Dave's Cloudflare: turn on SSL/TLS → Edge Certificates → Always Use HTTPS (http still serves the site with a 200, found Dec 2, 2026). Can't be done from this static Worker.
+- Google Search Console: add the site and submit `https://barkswoodworks.com/sitemap-index.xml`.
