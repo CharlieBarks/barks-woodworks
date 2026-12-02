@@ -11,6 +11,11 @@
   },
   // Each pushed branch gets its own preview address before it goes live.
   "previews": {},
+  // Keep preview URLs on. Without this line every deploy to main switches the
+  // dashboard's Preview toggle back off (found Dec 2, 2026). The production
+  // workers.dev address stays off; the site lives on barkswoodworks.com.
+  "preview_urls": true,
+  "workers_dev": false,
   "routes": [
     { "pattern": "barkswoodworks.com", "custom_domain": true },
     { "pattern": "www.barkswoodworks.com", "custom_domain": true }
