@@ -23,7 +23,7 @@ const contactPage = {
 ---
 <Layout
   title="Contact Barks Woodworks | Trim Carpenter in Bozeman, MT"
-  description="Get Dave Barks on your next build. Send the plans for a quote, or call or text 406-210-3947. Trim, doors and cabinet installs across the Gallatin Valley."
+  description="Get Dave Barks on your next build. Tell him about your build, or call or text 406-210-3947. Trim, doors and cabinet installs across the Gallatin Valley."
   schema={[contactPage, faqSchema(faqs), breadcrumbSchema([{ name: 'Contact', path: '/contact/' }])]}
 >
   <PageHero
@@ -36,7 +36,7 @@ const contactPage = {
   <section id="contact" class="quote" aria-labelledby="quote-title">
     <div class="quote__inner">
       <div id="quote" class="quote__form">
-        <h2 id="quote-title">Request a quote</h2>
+        <h2 id="quote-title">About your build</h2>
         <iframe
           data-tally-src={`https://tally.so/embed/${tallyId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
           loading="lazy"
@@ -45,7 +45,7 @@ const contactPage = {
           frameborder="0"
           marginheight="0"
           marginwidth="0"
-          title="Request a quote from Barks Woodworks"
+          title="Tell Dave about your build"
         ></iframe>
         <noscript>
           <p>The form needs JavaScript. You can also <a href={`https://tally.so/r/${tallyId}`}>open it on its own page</a>, or call {business.phone}.</p>
