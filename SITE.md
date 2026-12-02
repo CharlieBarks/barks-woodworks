@@ -29,6 +29,7 @@ Not the LLLC voice. This is Dave: plain-spoken, dependable, funny. He loves to k
 | Home `/` | Live (Nov 29, 2026) |
 | Services: `/trim-finish-carpentry/`, `/door-installation/`, `/cabinet-installation/` | Built (Nov 29, 2026). One template, `src/pages/[service].astro`; copy in `src/lib/pages.js` |
 | `/for-builders/` | Built (Nov 29, 2026) |
+| `/contact/` | Built (Dec 2, 2026). Embeds the Tally quote form; header Contact link and every "Request a quote" button point here |
 | Town pages `/trim-carpenter-<town>-mt/` | Bozeman, Belgrade, Livingston built (Nov 29, 2026) from `src/pages/trim-carpenter-[town]-mt.astro`, copy in `src/lib/pages.js`. Only facts Dave has confirmed; add real local projects as he sends them. A new town gets a page only with its own projects or text from Dave; thin copy-paste town pages hurt rankings. Towns without a page show as plain text (`slug` in `src/lib/site.js`). |
 
 Every page has one h1, a unique title, FAQ and breadcrumb schema; the business schema (HomeAndConstructionBusiness, areaServed) is in `Layout.astro`. The homepage title targets the brand and "builders"; the Bozeman page owns "Trim Carpenter in Bozeman, MT" so they don't compete.
@@ -63,8 +64,20 @@ Fonts: **Barlow Condensed** 700/800 for headings (self-hosted WOFF2 in `public/f
 
 This site counts toward Charlie's ACSS license seats (he approved it).
 
+## Quote form (Tally)
+
+- Form `7X2Z72` ("Request a Quote — Barks Woodworks") in a free Tally account signed up as **forms@barkswoodworks.com** (Charlie gets the login codes). Edit questions in Tally; the site only embeds it, so form edits need no deploy. Public link: https://tally.so/r/7X2Z72
+- Tally emails each submission to forms@barkswoodworks.com. Cloudflare Email Routing sends forms@ to the Worker `forms-email-forwarder` (in Dave's Cloudflare, not in this repo), which forwards to Dave's Gmail and charlie@barks.co. dave@barkswoodworks.com still forwards straight to Dave.
+- Free Tally can't change the notification "To" address; that's why forms@ exists.
+
+Before-done answers (AGENTS.md):
+1. **When does the live site show it?** Nothing rebuilds. A submission goes straight to Tally and out by email within a minute. The page itself is static.
+2. **Schedules?** None involved.
+3. **If it fails, who finds out?** Every submission is also kept under Submissions in the Tally account, so a lost email can be recovered. If the forwarder Worker errors, Cloudflare shows it under Email Routing → Activity log. Not yet in a daily health check.
+4. **Another site depends on it?** No.
+5. **New keys or Workers?** The `forms-email-forwarder` Worker, listed in the README.
+
 ## Open items
 
-- Contact form: the homepage uses call / text / email buttons for now. A form with a plans upload (Tally) can come later.
 - Window trim photos have Dave's old red captions burned into the image. Replace with clean photos when he sends new ones.
 - Waiting on Dave: recent job photos labeled by town, a builder testimonial.
