@@ -8,6 +8,14 @@ import trim2 from '../assets/window-trim-2.jpg';
 import trim3 from '../assets/window-trim-3.jpg';
 import daveBbq from '../assets/dave-bbq.jpg';
 
+// Towns with their own page are cards; the rest are named in a plain sentence so they
+// don't look tappable.
+const pagedTowns = towns.filter((t) => townHref(t));
+const otherNames = towns.filter((t) => !townHref(t)).map((t) => t.name);
+const otherTowns = otherNames.length > 1
+  ? `${otherNames.slice(0, -1).join(', ')} and ${otherNames.at(-1)}`
+  : otherNames[0];
+
 const fullList = [
   'Baseboard & shoe molding', 'Door & window casing', 'Window sills & aprons', 'Crown molding',
   'Interior prehung doors', 'Barn doors', 'Door hardware installation', 'Kitchen cabinet installation',
@@ -45,8 +53,8 @@ const faqSchema = {
 };
 ---
 <Layout
-  title="Barks Woodworks | Trim & Finish Carpenter for Builders, Bozeman & Gallatin Valley"
-  description="Trim and finish carpentry, door installation and cabinet installs for builders on new homes in Bozeman, Belgrade, Livingston and the Gallatin Valley. 40+ years. Hourly."
+  title="Barks Woodworks | Finish Carpenter for Bozeman Builders"
+  description="Trim, doors and cabinet installs for builders on new homes in Bozeman, Belgrade, Livingston and the Gallatin Valley. 40+ years. Hourly."
   schema={[faqSchema]}
 >
   <section class="hero" aria-labelledby="hero-title">
@@ -157,11 +165,14 @@ const faqSchema = {
         <h2 id="area-title">Working new builds across the Gallatin Valley</h2>
         <p>Based in the Bozeman area, finishing homes in Gallatin and Park counties.</p>
       </div>
-      <ul class="area__towns">
-        {towns.map((t) => (
-          <li>{townHref(t) ? <a class="area__town" href={townHref(t)}>{t.name}</a> : <span class="area__town">{t.name}</span>}</li>
-        ))}
-      </ul>
+      <div class="area__list">
+        <ul class="area__towns">
+          {pagedTowns.map((t) => (
+            <li><a class="area__town" href={townHref(t)}>{t.name}</a></li>
+          ))}
+        </ul>
+        <p class="area__more">Also working in {otherTowns}.</p>
+      </div>
     </div>
   </section>
 
@@ -179,8 +190,8 @@ const faqSchema = {
 
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="contact__inner">
-      <h2 id="contact-title">Have a build coming up? Send the plans.</h2>
-      <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, text, or send the plans through the quote form and he'll get back to you.</p>
+      <h2 id="contact-title">Have a build coming up? Give Dave a call.</h2>
+      <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, send a text, or fill out the quote form and he'll get back to you.</p>
       <a class="contact__phone" href={business.phoneHref}>{business.phone}</a>
       <div class="contact__actions">
         <a class="btn--primary" href="/contact/#quote">Tell Dave about your build</a>
@@ -316,6 +327,8 @@ const faqSchema = {
     text-decoration: none;
   }
   a.area__town:hover { color: var(--primary-dark); }
+  .area__list { display: flex; flex-direction: column; gap: var(--space-m); }
+  .area__more { color: var(--text-dark-muted); }
 
   .faq__inner { display: flex; flex-direction: column; gap: var(--space-s); }
   .faq__inner > * { max-inline-size: var(--width-70); }

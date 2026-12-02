@@ -1,12 +1,12 @@
 ---
 // Closing call-to-action used at the bottom of every page.
 import { business } from '../lib/site.js';
-const { heading = 'Have a build coming up? Send the plans.' } = Astro.props;
+const { heading = 'Have a build coming up? Give Dave a call.' } = Astro.props;
 ---
 <section id="contact" class="contact-band" aria-labelledby="contact-title">
   <div class="contact-band__inner">
     <h2 id="contact-title">{heading}</h2>
-    <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, text, or send the plans through the quote form and he'll get back to you.</p>
+    <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, send a text, or fill out the quote form and he'll get back to you.</p>
     <a class="contact-band__phone" href={business.phoneHref}>{business.phone}</a>
     <div class="contact-band__actions">
       <a class="btn--primary" href="/contact/#quote">Tell Dave about your build</a>

@@ -5,7 +5,7 @@ import { business } from '../lib/site.js';
 
 const links = [
   { href: '/#services', label: 'Services' },
-  { href: '/#builders', label: 'For Builders' },
+  { href: '/for-builders/', label: 'For Builders' },
   { href: '/#area', label: 'Service Area' },
   { href: '/#work', label: 'Projects' },
   { href: '/contact/', label: 'Contact' },
@@ -14,7 +14,7 @@ const links = [
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="/">
-      <Image class="site-header__logo" src={logo} alt="" width={48} height={48} loading="eager" />
+      <Image class="site-header__logo" src={logo} alt="" widths={[48, 89]} sizes="3rem" loading="eager" />
       <span class="site-header__name">Barks Woodworks</span>
     </a>
     <nav class="site-header__nav" aria-label="Main">
