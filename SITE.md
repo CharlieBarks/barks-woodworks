@@ -15,6 +15,7 @@ Website for **Dave Barks**, Charlie's brother: a master trim and finish carpente
 - Live: https://barkswoodworks.com and www (went live Nov 29, 2026)
 - Hosting: Dave's own Cloudflare account (not Charlie's LLLC account). Worker `barks-woodworks`, static files only, connected to this repo with Workers Builds (build `npm run build`, deploy `npx wrangler deploy`). Every push to `main` goes live in about 1 to 2 minutes. Every other branch gets a preview at `https://<branch>-barks-woodworks.cf23-690.workers.dev` (kept on by `"preview_urls": true` in `wrangler.jsonc`; without it every deploy to main switched the dashboard Preview toggle off, found Dec 2, 2026. If a preview shows "There is nothing here yet", check barks-woodworks → Domains → Preview toggle); check it, then open a pull request for Charlie.
 - The Cloudflare GitHub app only sees repos picked in GitHub → Settings → Applications → Cloudflare Workers and Pages. barks-woodworks was added Nov 29, 2026; without it, pushes don't build and Cloudflare says the project is "disconnected from your Git account".
+- Always Use HTTPS is on in Dave's Cloudflare (SSL/TLS → Edge Certificates, turned on Dec 2, 2026), so http redirects to https.
 - DNS (Dave's Cloudflare): the domain and www are Worker custom domains. The MX/SPF/DKIM records belong to Email Routing; don't delete them. The old Namecheap parking and email-forwarding records were removed Nov 29, 2026.
 - If a build fails, the live site stays on the last good version; Cloudflare shows "Latest build failed" on the Worker. Nothing else depends on this site.
 
@@ -69,6 +70,7 @@ This site counts toward Charlie's ACSS license seats (he approved it).
 - Form `7X2Z72` ("Request a Quote — Barks Woodworks") in a free Tally account signed up as **forms@barkswoodworks.com** (Charlie gets the login codes). Edit questions in Tally; the site only embeds it, so form edits need no deploy. Public link: https://tally.so/r/7X2Z72
 - Tally emails each submission to forms@barkswoodworks.com. Cloudflare Email Routing sends forms@ to the Worker `forms-email-forwarder` (in Dave's Cloudflare, not in this repo), which forwards to Dave's Gmail and charlie@barks.co. dave@barkswoodworks.com still forwards straight to Dave.
 - Free Tally can't change the notification "To" address; that's why forms@ exists.
+- Dec 2, 2026: removed the Remodel choice (and its heads-up text and logic rule) and renamed "Plans or photos" to "Photos". The site doesn't ask people to send plans for a quote.
 
 Before-done answers (AGENTS.md):
 1. **When does the live site show it?** Nothing rebuilds. A submission goes straight to Tally and out by email within a minute. The page itself is static.
@@ -83,5 +85,4 @@ Before-done answers (AGENTS.md):
 - Waiting on Dave: recent job photos labeled by town, a builder testimonial.
 - Door page's only photo is the kitchen. Use a door photo when Dave sends one.
 - Wolf logo source is only 89px wide, a little soft on sharp phones. Replace `src/assets/logo-wolf.jpg` with a ~150px or larger export when one turns up.
-- In Dave's Cloudflare: turn on SSL/TLS → Edge Certificates → Always Use HTTPS (http still serves the site with a 200, found Dec 2, 2026). Can't be done from this static Worker.
 - Google Search Console: add the site and submit `https://barkswoodworks.com/sitemap-index.xml`.
