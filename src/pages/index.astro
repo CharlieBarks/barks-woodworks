@@ -183,8 +183,9 @@ const faqSchema = {
       <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, text, or email the plans and finish schedule and he'll get back to you.</p>
       <a class="contact__phone" href={business.phoneHref}>{business.phone}</a>
       <div class="contact__actions">
-        <a class="btn--primary" href={`mailto:${business.email}?subject=Trim%20bid%20request`}>Email Dave the plans</a>
+        <a class="btn--primary" href="/contact/">Request a quote</a>
         <a class="btn--secondary" href={`sms:+14062103947`}>Text Dave</a>
+        <a class="btn--neutral-light btn--outline" href={`mailto:${business.email}?subject=Trim%20bid%20request`}>Email Dave the plans</a>
       </div>
     </div>
   </section>
