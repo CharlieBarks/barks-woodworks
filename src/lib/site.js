@@ -10,7 +10,7 @@ export const business = {
   url: 'https://barkswoodworks.com',
   baseTown: 'Bozeman',
   region: 'MT',
-  hours: 'Mo-Sa 08:00-17:00',
+  hours: 'Mo-Fr 08:00-17:00',
 };
 
 // Towns with their own page get a slug. Towns without one are listed but not linked yet:
