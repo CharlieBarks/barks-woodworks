@@ -35,7 +35,7 @@ const contactPage = {
 
   <section id="contact" class="quote" aria-labelledby="quote-title">
     <div class="quote__inner">
-      <div class="quote__form">
+      <div id="quote" class="quote__form">
         <h2 id="quote-title">Request a quote</h2>
         <iframe
           data-tally-src={`https://tally.so/embed/${tallyId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
@@ -90,7 +90,7 @@ const contactPage = {
 
 <style>
   .quote__inner { display: grid; gap: var(--container-gap); align-items: start; }
-  .quote__form { display: flex; flex-direction: column; gap: var(--content-gap); }
+  .quote__form { scroll-margin-block-start: var(--space-m); display: flex; flex-direction: column; gap: var(--content-gap); }
   .quote__form iframe { display: block; inline-size: 100%; border: 0; }
   .quote__info { display: flex; flex-direction: column; gap: var(--grid-gap); }
   .quote__card {

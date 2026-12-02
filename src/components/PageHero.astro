@@ -17,7 +17,7 @@ const { eyebrow, title, lede, crumbs = [] } = Astro.props;
     <h1 id="page-title">{title}</h1>
     {lede && <p class="page-hero__lede">{lede}</p>}
     <div class="page-hero__actions">
-      <a class="btn--primary" href="#contact">Send plans for a bid</a>
+      <a class="btn--primary" href="/contact/#quote">Send plans for a bid</a>
       <a class="btn--neutral-light btn--outline" href={business.phoneHref}>Call {business.phone}</a>
     </div>
   </div>

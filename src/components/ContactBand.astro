@@ -6,12 +6,11 @@ const { heading = 'Have a build coming up? Send the plans.' } = Astro.props;
 <section id="contact" class="contact-band" aria-labelledby="contact-title">
   <div class="contact-band__inner">
     <h2 id="contact-title">{heading}</h2>
-    <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, text, or email the plans and finish schedule and he'll get back to you.</p>
+    <p>If Dave doesn't pick up, he's probably running a saw, or kidding somebody. Leave a message, text, or send the plans through the quote form and he'll get back to you.</p>
     <a class="contact-band__phone" href={business.phoneHref}>{business.phone}</a>
     <div class="contact-band__actions">
-      <a class="btn--primary" href="/contact/">Request a quote</a>
+      <a class="btn--primary" href="/contact/#quote">Request a quote</a>
       <a class="btn--secondary" href="sms:+14062103947">Text Dave</a>
-      <a class="btn--neutral-light btn--outline" href={`mailto:${business.email}?subject=Trim%20bid%20request`}>Email Dave the plans</a>
     </div>
   </div>
 </section>
