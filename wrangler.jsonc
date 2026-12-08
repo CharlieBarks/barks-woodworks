@@ -16,8 +16,8 @@
   // workers.dev address stays off; the site lives on barkswoodworks.com.
   "preview_urls": true,
   "workers_dev": false,
+  // www is NOT a custom domain: it's a proxied DNS record, and a Redirect Rule 301s it to barkswoodworks.com (Dec 8, 2026).
   "routes": [
-    { "pattern": "barkswoodworks.com", "custom_domain": true },
-    { "pattern": "www.barkswoodworks.com", "custom_domain": true }
+    { "pattern": "barkswoodworks.com", "custom_domain": true }
   ]
 }
