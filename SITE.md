@@ -12,11 +12,11 @@ Website for **Dave Barks**, Charlie's brother: a master trim and finish carpente
 - Service area: Bozeman, Belgrade, Livingston, Big Sky, Manhattan, Three Forks, Four Corners, Gallatin Gateway (Gallatin and Park counties). Matches his Google Business Profile.
 - Contact: 406-210-3947 (calls and texts), dave@barkswoodworks.com (forwards to his Gmail through Cloudflare Email Routing; his Gmail never appears on the site).
 
-- Live: https://barkswoodworks.com and www (went live Nov 29, 2026)
+- Live: https://barkswoodworks.com (went live Nov 29, 2026). www and http redirect there with a 301 (Dec 8, 2026).
 - Hosting: Dave's own Cloudflare account (not Charlie's LLLC account). Worker `barks-woodworks`, static files only, connected to this repo with Workers Builds (build `npm run build`, deploy `npx wrangler deploy`). Every push to `main` goes live in about 1 to 2 minutes. Every other branch gets a preview at `https://<branch>-barks-woodworks.cf23-690.workers.dev` (kept on by `"preview_urls": true` in `wrangler.jsonc`; without it every deploy to main switched the dashboard Preview toggle off, found Dec 2, 2026. If a preview shows "There is nothing here yet", check barks-woodworks → Domains → Preview toggle); check it, then open a pull request for Charlie.
 - The Cloudflare GitHub app only sees repos picked in GitHub → Settings → Applications → Cloudflare Workers and Pages. barks-woodworks was added Nov 29, 2026; without it, pushes don't build and Cloudflare says the project is "disconnected from your Git account".
 - Always Use HTTPS is on in Dave's Cloudflare (SSL/TLS → Edge Certificates, turned on Dec 2, 2026), so http redirects to https.
-- DNS (Dave's Cloudflare): the domain and www are Worker custom domains. The MX/SPF/DKIM records belong to Email Routing; don't delete them. The old Namecheap parking and email-forwarding records were removed Nov 29, 2026.
+- DNS (Dave's Cloudflare): barkswoodworks.com is a Worker custom domain. www is a proxied placeholder A record (192.0.2.1, nothing behind it) and the Redirect Rule "Redirect from WWW to root" 301s it to barkswoodworks.com, keeping path and query (Dec 8, 2026). Don't make www a Worker custom domain again or add it back to wrangler.jsonc. The MX/SPF/DKIM records belong to Email Routing; don't delete them. The old Namecheap parking and email-forwarding records were removed Nov 29, 2026.
 - If a build fails, the live site stays on the last good version; Cloudflare shows "Latest build failed" on the Worker. Nothing else depends on this site.
 
 ## Voice
