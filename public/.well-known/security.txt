@@ -1,0 +1,4 @@
+Contact: mailto:charlie@livelovelascruces.com
+Expires: 2027-12-13T23:59:00.000Z
+Preferred-Languages: en
+Canonical: https://barkswoodworks.com/.well-known/security.txt
