@@ -86,3 +86,4 @@ Before-done answers (AGENTS.md):
 - Door page's only photo is the kitchen. Use a door photo when Dave sends one.
 - Wolf logo source is only 89px wide, a little soft on sharp phones. Replace `src/assets/logo-wolf.jpg` with a ~150px or larger export when one turns up.
 - Google Search Console: add the site and submit `https://barkswoodworks.com/sitemap-index.xml`.
+- `npm install` prints `npm warn deprecated node-domexception@1.0.0`. It comes from wrangler (wrangler → cloudflare 5.2.0 → formdata-node 4), not this site, and is harmless; it goes away when wrangler moves to `cloudflare` 7 (cloudflare/cloudflare-typescript#2660). An npm override of formdata-node would also silence it but touches wrangler's deploy upload path, so it was left alone (Dec 18, 2026).
